@@ -21,12 +21,12 @@ abstract contract ClearingActions is IClearingActions, AccessControlModifiers, P
         ClearingStorageWrapper.initializeClearing(_clearingActive);
     }
 
-    function activateClearing() external onlyUnpaused returns (bool success_) {
+    function activateClearing() external onlyUnpaused onlyRole(_CLEARING_ROLE) returns (bool success_) {
         success_ = ClearingStorageWrapper.setClearing(true);
         emit ClearingActivated(msg.sender);
     }
 
-    function deactivateClearing() external onlyUnpaused returns (bool success_) {
+    function deactivateClearing() external onlyUnpaused onlyRole(_CLEARING_ROLE) returns (bool success_) {
         success_ = ClearingStorageWrapper.setClearing(false);
         emit ClearingDeactivated(msg.sender);
     }
